@@ -1,5 +1,5 @@
 {
-  "name": "@lrk/gbm-cli",
+  "name": "gbm-cli",
   "version": "1.0.0",
   "description": "Git 分支管理工具 - 交互式查看和清理过期分支",
   "bin": {

@@ -58,7 +58,7 @@ $ gbm unmerged  # 重点看未合并的，按人分组
 ## 📦 安装
 
 ```bash
-npm install -g @lrk/gbm-cli
+npm install -g gbm-cli
 ```
 
 ## 🔧 依赖
