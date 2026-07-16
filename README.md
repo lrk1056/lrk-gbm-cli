@@ -32,8 +32,8 @@
 ```bash
 # 以前：手动 git branch -a | grep ... 一个个查
 # 现在：
-$ gbm old     # 筛选过期分支
-$ gbm delete  # 交互式批量删除
+$ gbm-cli old     # 筛选过期分支
+$ gbm-cli delete  # 交互式批量删除
 # 30秒搞定，以前需要30分钟
 ```
 
@@ -41,8 +41,8 @@ $ gbm delete  # 交互式批量删除
 ```bash
 # 以前：git log 翻历史，问同事
 # 现在：
-$ gbm list      # 看所有分支
-$ gbm unmerged  # 重点看未合并的，按人分组
+$ gbm-cli list      # 看所有分支
+$ gbm-cli unmerged  # 重点看未合并的，按人分组
 # 5分钟了解全局
 ```
 
@@ -59,6 +59,12 @@ $ gbm unmerged  # 重点看未合并的，按人分组
 
 ```bash
 npm install -g gbm-cli
+```
+
+## 🗑️ 卸载
+
+```bash
+npm uninstall -g gbm-cli
 ```
 
 ## 🔧 依赖
@@ -89,7 +95,7 @@ scoop install fzf
 不带参数运行，进入交互式菜单：
 
 ```bash
-$ gbm
+$ gbm-cli
 
   ╔══════════════════════════════════╗
   ║       🌿 Git 分支管理工具        ║
@@ -114,28 +120,28 @@ $ gbm
 
 ```bash
 # 查看所有远程分支
-gbm list
+gbm-cli list
 
 # 按时间筛选过期分支
-gbm old
+gbm-cli old
 
 # 查看未合并分支
-gbm unmerged
+gbm-cli unmerged
 
 # 删除分支
-gbm delete
+gbm-cli delete
 ```
 
 ### 帮助和版本
 
 ```bash
 # 显示帮助信息
-$ gbm --help
+$ gbm-cli --help
 
-  🌿 gbm - Git 分支管理工具 v1.0.0
+  🌿 gbm-cli - Git 分支管理工具 v1.0.1
 
   用法:
-    gbm [命令]
+    gbm-cli [命令]
 
   命令:
     list      查看所有远程分支
@@ -146,8 +152,8 @@ $ gbm --help
     --version 显示版本号
 
 # 显示版本号
-$ gbm --version
-gbm-cli v1.0.0
+$ gbm-cli --version
+gbm-cli v1.0.1
 ```
 
 ## 📖 详细示例
@@ -155,7 +161,7 @@ gbm-cli v1.0.0
 ### 示例 1：查看所有远程分支
 
 ```bash
-$ gbm list
+$ gbm-cli list
 
   所有远程分支（共 88 个）
 
@@ -176,7 +182,7 @@ $ gbm list
 ### 示例 2：筛选过期分支
 
 ```bash
-$ gbm old
+$ gbm-cli old
 
   请输入年限（分支创建时间超过多少年视为过期）
   直接回车默认 1 年
@@ -196,7 +202,7 @@ $ gbm old
 ### 示例 3：查看未合并分支
 
 ```bash
-$ gbm unmerged
+$ gbm-cli unmerged
 
   未合并到 release 的分支（共 16 个）
 
@@ -217,7 +223,7 @@ $ gbm unmerged
 ### 示例 4：删除本地分支（完整流程）
 
 ```bash
-$ gbm delete
+$ gbm-cli delete
 
   请选择删除类型:
 
@@ -266,7 +272,7 @@ $ gbm delete
 ### 示例 5：删除远程分支
 
 ```bash
-$ gbm delete
+$ gbm-cli delete
 
   请选择删除类型:
 
@@ -295,11 +301,11 @@ $ gbm delete
 
 ```bash
 # 临时指定主分支
-$ GBM_MAIN_BRANCH=develop gbm list
+$ GBM_MAIN_BRANCH=develop gbm-cli list
 
 # 永久设置（添加到 ~/.bashrc 或 ~/.zshrc）
 $ export GBM_MAIN_BRANCH=develop
-$ gbm list
+$ gbm-cli list
 ```
 
 ## 🔧 常见使用场景
@@ -310,15 +316,15 @@ $ gbm list
 
 ```bash
 # 1. 查看超过 1 年的过期分支
-$ gbm old
+$ gbm-cli old
 # 输入: 1
 
 # 2. 删除已合并的过期本地分支
-$ gbm delete
+$ gbm-cli delete
 # 选择 1 (本地) → 选择 2 (1年以上) → 选择已合并的分支 → 确认删除
 
 # 3. 删除已合并的过期远程分支
-$ gbm delete
+$ gbm-cli delete
 # 选择 2 (远程) → 选择 2 (1年以上) → 选择已合并的分支 → 确认删除
 ```
 
@@ -328,10 +334,10 @@ $ gbm delete
 
 ```bash
 # 1. 查看所有分支概览
-$ gbm list
+$ gbm-cli list
 
 # 2. 重点看未合并的分支（可能有未完成的工作）
-$ gbm unmerged
+$ gbm-cli unmerged
 
 # 3. 查看每个未合并分支的详情（fzf 预览面板）
 # 在 fzf 界面中按方向键浏览，右侧显示每个分支的最后提交和详情
@@ -343,11 +349,11 @@ $ gbm unmerged
 
 ```bash
 # 1. 查看未合并分支，按创建人分组找到自己的
-$ gbm unmerged
+$ gbm-cli unmerged
 # 输出中会按创建人统计，找到自己的名字
 
 # 2. 使用 fzf 过滤自己的分支
-$ gbm delete
+$ gbm-cli delete
 # 在 fzf 界面中输入自己的名字进行过滤
 # 选择要删除的分支 → 确认删除
 ```
@@ -357,7 +363,7 @@ $ gbm delete
 ### 不在 Git 仓库中运行
 
 ```bash
-$ gbm list
+$ gbm-cli list
 
   ❌ 当前目录不是 Git 仓库
   当前目录: /home/user
@@ -372,7 +378,7 @@ $ gbm list
 ### 如果附近有 Git 仓库
 
 ```bash
-$ gbm list
+$ gbm-cli list
 
   ❌ 当前目录不是 Git 仓库
   当前目录: /home/user/projects/myapp/src
@@ -382,13 +388,13 @@ $ gbm list
 
   建议操作:
      cd /home/user/projects/myapp
-     gbm list
+     gbm-cli list
 ```
 
 ### 未安装 fzf
 
 ```bash
-$ gbm list
+$ gbm-cli list
 
   ❌ 错误: 需要安装 fzf
 
@@ -400,7 +406,7 @@ $ gbm list
     Windows:   scoop install fzf
     通用:      https://github.com/junegunn/fzf#installation
 
-  安装完成后重新运行 gbm 即可。
+  安装完成后重新运行 gbm-cli 即可。
 ```
 
 ## ⚙️ 配置
@@ -409,11 +415,11 @@ $ gbm list
 
 ```bash
 # 指定主分支名称
-GBM_MAIN_BRANCH=main gbm list
+GBM_MAIN_BRANCH=main gbm-cli list
 
 # 也可以导出环境变量
 export GBM_MAIN_BRANCH=develop
-gbm list
+gbm-cli list
 ```
 
 **主分支检测优先级：**
@@ -460,7 +466,7 @@ TAB多选 | 空格切换 | 回车确认 | q返回 | 共25个（已合并:18）
 ### 删除本地分支
 
 ```bash
-gbm delete
+gbm-cli delete
 # 选择 1 - 删除本地分支
 ```
 
@@ -472,7 +478,7 @@ gbm delete
 ### 删除远程分支
 
 ```bash
-gbm delete
+gbm-cli delete
 # 选择 2 - 删除远程分支
 ```
 

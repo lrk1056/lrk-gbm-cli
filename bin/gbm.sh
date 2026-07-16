@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 #
-# gbm - Git 分支管理工具
+# gbm-cli - Git 分支管理工具
 #
 # 功能：查询分支信息（创建时间、创建人、合并状态）+ 交互式删除
-# 用法：gbm [命令]
+# 用法：gbm-cli [命令]
 #
 # 命令：
 #   list      查看所有远程分支
@@ -19,12 +19,18 @@ set -euo pipefail
 # ============================================================
 # 版本
 # ============================================================
-VERSION="1.0.0"
+VERSION="1.0.1"
 
 # ============================================================
-# 加载模块
+# 加载模块（解析软链接获取真实路径）
 # ============================================================
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SOURCE="${BASH_SOURCE[0]}"
+while [ -L "$SOURCE" ]; do
+    DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+    SOURCE="$(readlink "$SOURCE")"
+    [[ $SOURCE != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+SCRIPT_DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
 LIB_DIR="$SCRIPT_DIR/../lib"
 
 source "$LIB_DIR/utils.sh"
@@ -41,10 +47,10 @@ source "$LIB_DIR/commands/old.sh"
 # ============================================================
 show_help() {
     printf '\n'
-    printf '  %b%b🌿 gbm - Git 分支管理工具%b v%s\n' "$BOLD" "$CYAN" "$RESET" "$VERSION"
+    printf '  %b%b🌿 gbm-cli - Git 分支管理工具%b v%s\n' "$BOLD" "$CYAN" "$RESET" "$VERSION"
     printf '\n'
     printf '  %b用法:%b\n' "$BOLD" "$RESET"
-    printf '    gbm [命令]\n'
+    printf '    gbm-cli [命令]\n'
     printf '\n'
     printf '  %b命令:%b\n' "$BOLD" "$RESET"
     printf '    %blist%b      查看所有远程分支\n' "$BOLD" "$RESET"
@@ -55,17 +61,17 @@ show_help() {
     printf '    %b--version%b 显示版本号\n' "$BOLD" "$RESET"
     printf '\n'
     printf '  %b交互模式:%b\n' "$BOLD" "$RESET"
-    printf '    不带参数运行 `gbm` 进入交互式菜单\n'
+    printf '    不带参数运行 `gbm-cli` 进入交互式菜单\n'
     printf '\n'
     printf '  %b配置:%b\n' "$BOLD" "$RESET"
     printf '    %bGBM_MAIN_BRANCH%b  覆盖主分支名称（默认自动检测）\n' "$BOLD" "$RESET"
     printf '\n'
     printf '  %b示例:%b\n' "$BOLD" "$RESET"
-    printf '    gbm                              # 进入交互菜单\n'
-    printf '    gbm list                         # 查看所有远程分支\n'
-    printf '    gbm unmerged                     # 查看未合并分支\n'
-    printf '    gbm delete                       # 删除分支\n'
-    printf '    GBM_MAIN_BRANCH=main gbm list    # 指定主分支\n'
+    printf '    gbm-cli                              # 进入交互菜单\n'
+    printf '    gbm-cli list                         # 查看所有远程分支\n'
+    printf '    gbm-cli unmerged                     # 查看未合并分支\n'
+    printf '    gbm-cli delete                       # 删除分支\n'
+    printf '    GBM_MAIN_BRANCH=main gbm-cli list    # 指定主分支\n'
     printf '\n'
     printf '  %b依赖:%b\n' "$BOLD" "$RESET"
     printf '    git   - 版本控制（必需）\n'

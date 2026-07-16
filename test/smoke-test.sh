@@ -52,7 +52,7 @@ printf "\n🧪 gbm-cli 冒烟测试\n\n"
 printf "📋 基础命令测试\n"
 output=$(bash "$GBM" --version 2>&1)
 code=$?
-assert_output_contains "--version 输出版本号" "gbm-cli v1.0.0" "$output"
+assert_output_contains "--version 输出版本号" "gbm-cli v1.0.1" "$output"
 assert_exit_code "--version 退出码为 0" "0" "$code"
 
 # 测试 2: --help
