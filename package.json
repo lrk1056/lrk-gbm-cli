@@ -1,0 +1,34 @@
+{
+  "name": "@lrk/gbm-cli",
+  "version": "1.0.0",
+  "description": "Git 分支管理工具 - 交互式查看和清理过期分支",
+  "bin": {
+    "gbm": "./bin/gbm.sh"
+  },
+  "scripts": {
+    "test": "bash test/smoke-test.sh"
+  },
+  "keywords": [
+    "git",
+    "branch",
+    "cli",
+    "cleanup",
+    "fzf",
+    "分支管理"
+  ],
+  "author": "刘仁奎",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://gitee.com/liurenkui/lrk-gbm-cli"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "README.md",
+    "LICENSE"
+  ]
+}
