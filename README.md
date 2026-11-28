@@ -167,13 +167,13 @@ $ gbm-cli list
 
    # | 分支名                              | 创建日期   | 创建人       | 合并状态
   ---|-------------------------------------|------------|--------------|----------
-    1 | dev-ls-lrk-satokenjwt              | 2024-08-09 | lrk          | ❌ 未合并
-    2 | master                             | 2024-08-26 | wangzihao    | ❌ 未合并
-    3 | prevent-crawlers                   | 2024-12-02 | lrk          | ✅ 已合并
-    4 | hotfix-1206                        | 2024-12-06 | lrk          | ✅ 已合并
-    5 | toC18-lrk                          | 2024-12-17 | lrk          | ✅ 已合并
-    6 | yuan/acc-stop                      | 2024-12-19 | wangzihao    | ✅ 已合并
-    7 | small_program                      | 2024-12-19 | 17310618545  | ✅ 已合并
+   1 | feature/auth-jwt                    | 2024-08-09 | alice        | ❌ 未合并
+   2 | master                              | 2024-08-26 | bob          | ❌ 未合并
+   3 | fix/crawler-guard                   | 2024-12-02 | alice        | ✅ 已合并
+   4 | hotfix/2024-12                      | 2024-12-06 | alice        | ✅ 已合并
+   5 | feature/toC-checkout                | 2024-12-17 | alice        | ✅ 已合并
+   6 | fix/account-stop                    | 2024-12-19 | bob          | ✅ 已合并
+   7 | feature/mini-program                | 2024-12-19 | 173****8545  | ✅ 已合并
   ...
 
   汇总: 共 88 个分支 | 已合并: 72 | 未合并: 16 | 最早: 2024-08-09
@@ -193,9 +193,9 @@ $ gbm-cli old
 
    # | 分支名                              | 创建日期   | 创建人       | 合并状态
   ---|-------------------------------------|------------|--------------|----------
-    1 | dev-ls-lrk-satokenjwt              | 2024-08-09 | lrk          | ❌ 未合并
-    2 | master                             | 2024-08-26 | wangzihao    | ❌ 未合并
-    3 | feature/old-auth                   | 2024-03-15 | zhangsan     | ✅ 已合并
+   1 | feature/auth-jwt                    | 2024-08-09 | alice        | ❌ 未合并
+   2 | master                              | 2024-08-26 | bob          | ❌ 未合并
+   3 | feature/old-auth                    | 2024-03-15 | zhangsan     | ✅ 已合并
   ...
 ```
 
@@ -208,16 +208,16 @@ $ gbm-cli unmerged
 
    # | 分支名                              | 创建日期   | 创建人       | 合并状态
   ---|-------------------------------------|------------|--------------|----------
-    1 | dev-ls-lrk-satokenjwt              | 2024-08-09 | lrk          | ❌ 未合并
-    2 | master                             | 2024-08-26 | wangzihao    | ❌ 未合并
-    3 | czh/接入dubbo                       | 2025-02-18 | lrk          | ❌ 未合并
+   1 | feature/auth-jwt                    | 2024-08-09 | alice        | ❌ 未合并
+   2 | master                              | 2024-08-26 | bob          | ❌ 未合并
+   3 | feature/dubbo-adapter               | 2025-02-18 | alice        | ❌ 未合并
   ...
 
   按创建人分组统计:
-      lrk                     8 个
-      wangzihao               4 个
-      xiongle                 2 个
-      17310618545             2 个
+      alice                      8 个
+      bob                        4 个
+      carol                      2 个
+      173****8545                2 个
 ```
 
 ### 示例 4：删除本地分支（完整流程）
